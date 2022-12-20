@@ -1,0 +1,51 @@
+relayfront 1
+name Cold Vault
+palette ice
+bounds 18 17
+pad 0 0 0 2.8
+home 0 -14 0 0
+home 1 14 0 0
+spawn 0 -14 0 -2 90
+spawn 0 -14 0 2 90
+spawn 0 -12 0 0 90
+spawn 1 14 0 2 -90
+spawn 1 14 0 -2 -90
+spawn 1 12 0 0 -90
+box -7 0 -5 -4 3.5 -2 steel
+box 4 0 2 7 3.5 5 steel
+box -8 0 3 -6 2 8 glass
+box 6 0 -8 8 2 -3 glass
+box -10 0 -12 -3 4 -9 steel
+box 3 0 9 10 4 12 steel
+box -.9 0 -11 .9 1.5 -6 glass
+box -.9 0 6 .9 1.5 11 glass
+box -13 0 7 -10 .4 12 stripe
+box 10 0 -12 13 .4 -7 stripe
+pickup 1 -11 0 0
+pickup 2 11 0 0
+pickup 3 4 0 -15
+pickup 4 -4 0 15
+pickup 5 0 0 0
+nav -14 0 0
+nav -12 0 0
+nav -7 0 0
+nav 0 0 0
+nav 7 0 0
+nav 12 0 0
+nav 14 0 0
+nav -14 0 -15
+nav 14 0 -15
+nav -14 0 15
+nav 14 0 15
+link 0 1
+link 1 2
+link 2 3
+link 3 4
+link 4 5
+link 5 6
+link 0 7
+link 7 8
+link 8 6
+link 0 9
+link 9 10
+link 10 6

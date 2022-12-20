@@ -1,0 +1,51 @@
+relayfront 1
+name Night Grid
+palette violet
+bounds 24 18
+pad 0 0 0 3.7
+home 0 -20 0 0
+home 1 20 0 0
+spawn 0 -20 0 -2 90
+spawn 0 -20 0 2 90
+spawn 0 -18 0 0 90
+spawn 1 20 0 2 -90
+spawn 1 20 0 -2 -90
+spawn 1 18 0 0 -90
+box -14 0 -7 -10 5 -2 steel
+box 10 0 2 14 5 7 steel
+box -6 0 5 -3 3 8 glass
+box 3 0 -8 6 3 -5 glass
+box -14 0 6 -9 .38 9 stripe
+ramp -18 0 6 -14 .38 9 stripe +x
+box 9 0 -9 14 .38 -6 stripe
+ramp 14 0 -9 18 .38 -6 stripe -x
+box -5 0 -13 5 3 -11 steel
+box -5 0 11 5 3 13 steel
+pickup 1 -17 0 0
+pickup 2 17 0 0
+pickup 3 4 0 -16
+pickup 4 -4 0 16
+pickup 5 0 0 0
+nav -20 0 0
+nav -18 0 0
+nav -7 0 0
+nav 0 0 0
+nav 7 0 0
+nav 18 0 0
+nav 20 0 0
+nav -20 0 -16
+nav 20 0 -16
+nav -20 0 16
+nav 20 0 16
+link 0 1
+link 1 2
+link 2 3
+link 3 4
+link 4 5
+link 5 6
+link 0 7
+link 7 8
+link 8 6
+link 0 9
+link 9 10
+link 10 6

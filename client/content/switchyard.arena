@@ -1,0 +1,51 @@
+relayfront 1
+name Switchyard
+palette amber
+bounds 22 16
+pad 0 0 0 3.1
+home 0 -18 0 0
+home 1 18 0 0
+spawn 0 -18 0 -2 90
+spawn 0 -18 0 2 90
+spawn 0 -16 0 0 90
+spawn 1 18 0 2 -90
+spawn 1 18 0 -2 -90
+spawn 1 16 0 0 -90
+box -13 0 -7 -7 4 -2 steel
+box 7 0 2 13 4 7 steel
+box -7 0 4 -3 2.5 8 stripe
+box 3 0 -8 7 2.5 -4 stripe
+box -15 0 2 -12 1.2 7 stone
+box 12 0 -7 15 1.2 -2 stone
+box -5 0 -10 5 3.5 -8 steel
+box -5 0 8 5 3.5 10 steel
+box -4 0 11 4 .35 13 stripe
+ramp -10 0 9 -4 .35 13 stripe +x
+pickup 1 -15 0 0
+pickup 2 15 0 0
+pickup 3 4 0 -14
+pickup 4 -4 0 14
+pickup 5 0 0 0
+nav -18 0 0
+nav -16 0 0
+nav -7 0 0
+nav 0 0 0
+nav 7 0 0
+nav 16 0 0
+nav 18 0 0
+nav -18 0 -14
+nav 18 0 -14
+nav -18 0 14
+nav 18 0 14
+link 0 1
+link 1 2
+link 2 3
+link 3 4
+link 4 5
+link 5 6
+link 0 7
+link 7 8
+link 8 6
+link 0 9
+link 9 10
+link 10 6

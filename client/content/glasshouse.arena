@@ -1,0 +1,51 @@
+relayfront 1
+name Glasshouse
+palette moss
+bounds 22 18
+pad 0 0 0 3.4
+home 0 -18 0 0
+home 1 18 0 0
+spawn 0 -18 0 -2 90
+spawn 0 -18 0 2 90
+spawn 0 -16 0 0 90
+spawn 1 18 0 2 -90
+spawn 1 18 0 -2 -90
+spawn 1 16 0 0 -90
+box -11 0 -7 -8 3 -1.8 glass
+box 8 0 1.8 11 3 7 glass
+box -5 0 -9 -2 2 -5 moss
+box 2 0 5 5 2 9 moss
+box -12 0 4 -5 1.4 6 moss
+box 5 0 -6 12 1.4 -4 moss
+box -9 0 10 -6 4 13 steel
+box 6 0 -13 9 4 -10 steel
+box -3 0 10 3 .4 14 stripe
+ramp 3 0 10 8 .4 14 steel -x
+pickup 1 -15 0 0
+pickup 2 15 0 0
+pickup 3 4 0 -16
+pickup 4 -4 0 16
+pickup 5 0 0 0
+nav -18 0 0
+nav -16 0 0
+nav -7 0 0
+nav 0 0 0
+nav 7 0 0
+nav 16 0 0
+nav 18 0 0
+nav -18 0 -16
+nav 18 0 -16
+nav -18 0 16
+nav 18 0 16
+link 0 1
+link 1 2
+link 2 3
+link 3 4
+link 4 5
+link 5 6
+link 0 7
+link 7 8
+link 8 6
+link 0 9
+link 9 10
+link 10 6

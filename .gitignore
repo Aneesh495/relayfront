@@ -1,0 +1,6 @@
+.build/
+.godot/
+__pycache__/
+evidence/local/
+*.partial
+.DS_Store
