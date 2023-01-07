@@ -1,0 +1,42 @@
+name: Preview artifacts
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: ubuntu-24.04
+            platform: linux-x86_64
+          - runner: macos-15
+            platform: macos-arm64
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 18
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+      - name: Fetch pinned engine and license notices
+        run: |
+          engine=$(bash tools/get-godot.sh "$RUNNER_TEMP/godot")
+          printf 'GODOT=%s\n' "$engine" >> "$GITHUB_ENV"
+          printf 'RELAYFRONT_GODOT_LICENSE=%s\n' "$RUNNER_TEMP/godot/LICENSE.txt" >> "$GITHUB_ENV"
+          printf 'RELAYFRONT_GODOT_COPYRIGHT=%s\n' "$RUNNER_TEMP/godot/COPYRIGHT.txt" >> "$GITHUB_ENV"
+      - name: Build and test game and server from unpacked bundles
+        run: bash tools/package.sh "$GODOT"
+      - name: Run loopback and independent replay tests
+        if: runner.os == 'Linux'
+        run: |
+          make OUT=.build/evidence acceptance
+          tar -C .build -czf ".build/package/relayfront-evidence-linux-x86_64.tar.gz" evidence
+      - name: Bind package files to the source revision
+        run: |
+          printf '%s\n' "$GITHUB_SHA" > ".build/package/source-${{ matrix.platform }}.txt"
+          cd .build/package
+          shasum -a 256 *.tar.gz *.txt > "SHA256SUMS-${{ matrix.platform }}"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: relayfront-${{ matrix.platform }}
+          path: .build/package/*
+          if-no-files-found: error
