@@ -1,0 +1,87 @@
+name: Publish verified preview
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: Existing preview tag with a staged draft
+        required: true
+        type: string
+      build_run:
+        description: Successful Preview artifacts workflow run ID
+        required: true
+        type: string
+permissions:
+  contents: write
+  actions: read
+concurrency:
+  group: relayfront-publish-${{ inputs.tag }}
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    env:
+      GH_TOKEN: ${{ github.token }}
+      TAG: ${{ inputs.tag }}
+      BUILD_RUN: ${{ inputs.build_run }}
+    steps:
+      - name: Verify the release tag and completed build
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+-preview\.[0-9]+$ ]]
+          [[ "$BUILD_RUN" =~ ^[0-9]+$ ]]
+          git_ref=$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG")
+          source=$(jq -er 'select(.object.type == "commit") | .object.sha' <<< "$git_ref")
+          run=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$BUILD_RUN")
+          test "$(jq -er 'select(.conclusion == "success" and .path == ".github/workflows/preview.yml") | .head_sha' <<< "$run")" = "$source"
+          release_id=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" \
+            --jq ".[] | select(.tag_name == \"$TAG\" and .draft and .prerelease) | .id")
+          [[ "$release_id" =~ ^[0-9]+$ ]]
+          printf 'RELEASE_SOURCE=%s\n' "$source" >> "$GITHUB_ENV"
+          printf 'RELEASE_ID=%s\n' "$release_id" >> "$GITHUB_ENV"
+      - name: Check package digests from both builders
+        run: |
+          set -euo pipefail
+          gh run download "$BUILD_RUN" --repo "$GITHUB_REPOSITORY" --dir checks
+          mkdir delivery
+          for platform in linux-x86_64 macos-arm64; do
+            dir="checks/relayfront-$platform"
+            (
+              cd "$dir"
+              test "$(cat "source-$platform.txt")" = "$RELEASE_SOURCE"
+              sha256sum -c "SHA256SUMS-$platform"
+              test -f "relayfront-desktop-$platform.tar.gz"
+              test -f "relayfront-server-$platform.tar.gz"
+              grep -F 'DESKTOP_SMOKE drill_win 1 ' "desktop-smoke-$platform.txt"
+            )
+            cp "$dir"/* delivery/
+          done
+          (
+            cd delivery
+            test -f relayfront-evidence-linux-x86_64.tar.gz
+            sha256sum * > SHA256SUMS
+          )
+      - name: Stage and verify the hosted bytes on the draft
+        run: |
+          set -euo pipefail
+          gh api "repos/$GITHUB_REPOSITORY/releases/$RELEASE_ID/assets" > assets.json
+          for path in delivery/*; do
+            name=${path##*/}
+            if ! jq -e --arg name "$name" '.[] | select(.name == $name)' assets.json >/dev/null; then
+              gh release upload "$TAG" "$path" --repo "$GITHUB_REPOSITORY"
+            fi
+          done
+          gh api "repos/$GITHUB_REPOSITORY/releases/$RELEASE_ID/assets" > assets.json
+          for path in delivery/*; do
+            name=${path##*/}
+            expected="sha256:$(sha256sum "$path" | cut -d ' ' -f 1)"
+            actual=$(jq -er --arg name "$name" '.[] | select(.name == $name and .state == "uploaded") | .digest' assets.json)
+            test "$expected" = "$actual"
+          done
+      - name: Publish and confirm the preview
+        run: |
+          set -euo pipefail
+          gh release edit "$TAG" --repo "$GITHUB_REPOSITORY" --draft=false --prerelease
+          gh api "repos/$GITHUB_REPOSITORY/releases/$RELEASE_ID" \
+            --jq 'select(.draft == false and .prerelease == true) | .html_url'
+          test "$(gh api "repos/$GITHUB_REPOSITORY/git/ref/tags/$TAG" --jq .object.sha)" = "$RELEASE_SOURCE"
