@@ -34,7 +34,8 @@ var pad_radius := 3.0
 var pad_surface: StandardMaterial3D
 var homes: Array[Vector3] = [Vector3.ZERO, Vector3.ZERO]
 var equipped := -1
-var kick := 0.0
+var action_time := 0.0
+var action_gear := 0
 var sound: AudioStreamPlayer
 var audio_samples: Dictionary = {}
 var shadows := true
@@ -353,7 +354,7 @@ func set_gear(gear: int) -> void:
 	else:
 		pillar(prop, Vector3(0, 0.085, -length * 0.3), 0.085, 0.11, trim, 6)
 
-func play_sound(kind: int, gear: int, origin: Vector3, local: bool) -> void:
+func synthesize_sound(kind: int, gear: int) -> AudioStreamWAV:
 	var key := str(kind) + "/" + str(gear)
 	if not audio_samples.has(key):
 		var base := [119.0, 255.0, 83.0, 147.0, 390.0, 520.0][clampi(gear, 0, 5)] as float
@@ -375,6 +376,9 @@ func play_sound(kind: int, gear: int, origin: Vector3, local: bool) -> void:
 		clip.mix_rate = 22050
 		clip.data = pcm
 		audio_samples[key] = clip
+	return audio_samples[key]
+
+func play_sound(kind: int, gear: int, origin: Vector3, local: bool) -> void:
 	var volume := 0.0
 	if not local:
 		var distance := camera.position.distance_to(origin)
@@ -384,7 +388,7 @@ func play_sound(kind: int, gear: int, origin: Vector3, local: bool) -> void:
 				volume -= 12
 				break
 	if volume > -46:
-		sound.stream = audio_samples[key]
+		sound.stream = synthesize_sound(kind, gear)
 		sound.volume_db = -13.0 + volume
 		sound.play()
 
@@ -394,12 +398,38 @@ func impact(origin: Vector3, strong: bool) -> void:
 	tween.tween_property(blast, "scale", Vector3.ONE * (8.0 if strong else 2.4), 0.19)
 	tween.tween_callback(blast.queue_free)
 
+func animate_gear(gear: int) -> void:
+	action_gear = gear
+	action_time = 1.0
+
 func _process(delta: float) -> void:
 	for mesh in pickup_meshes:
 		mesh.rotate_y(delta * 1.6)
 	if is_instance_valid(cell):
 		cell.rotation = Vector3(0.58, cell.rotation.y + delta * 1.6, 0.31)
-	kick = move_toward(kick, 0.0, delta * 5.5)
 	if is_instance_valid(prop):
-		prop.position.z = -0.59 + kick * 0.11
-		prop.rotation.x = kick * 0.11
+		var elapsed := 1.0 - action_time
+		var displacement := Vector3.ZERO
+		var turn := Vector3.ZERO
+		match action_gear:
+			0:
+				displacement.z = 0.075 * action_time
+			1:
+				displacement.z = 0.052 * action_time
+				turn.x = 0.21 * action_time
+			2:
+				displacement.z = 0.18 * action_time
+				turn.x = 0.16 * action_time
+			3:
+				displacement.z = -0.16 * sin(PI * elapsed)
+				turn.x = -0.24 * sin(PI * elapsed)
+			4:
+				displacement.y = -0.19 * sin(PI * elapsed)
+				turn.z = 0.14 * sin(PI * elapsed)
+			5:
+				displacement.x = -0.11 * sin(PI * elapsed)
+				turn.z = -0.28 * sin(PI * elapsed)
+		prop.position = Vector3(0.35, -0.31, -0.59) + displacement
+		prop.rotation = turn
+		var recovery: float = [9.5, 7.5, 5.5, 3.8, 3.2, 4.0][action_gear]
+		action_time = move_toward(action_time, 0.0, delta * recovery)

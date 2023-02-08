@@ -538,6 +538,13 @@ func accept_snapshot(message: String) -> bool:
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if aiming and not smoke else Input.MOUSE_MODE_VISIBLE
 	player_id = int(header[4])
 	var next_state := int(header[5])
+	var restarted := state == 2 and next_state == 0 and not replaying
+	if restarted:
+		receipt.hide()
+		aiming = player_id >= 0
+		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if aiming and not smoke else Input.MOUSE_MODE_VISIBLE
+		last_event = 0
+		selected_gear = -1
 	var all_active: Dictionary = {}
 	for row in parts[1].split(";", false):
 		var p := row.split(",")
@@ -545,12 +552,13 @@ func accept_snapshot(message: String) -> bool:
 			continue
 		var id := int(p[0])
 		var team := int(p[1])
-		if id < 0 or id >= 16 or team not in [0, 1]:
+		var gear_id := int(p[3])
+		if id < 0 or id >= 16 or team not in [0, 1] or gear_id < 0 or gear_id >= View.GEAR.size():
 			continue
 		var at := point(p, 10)
 		if id == player_id and not replaying:
 			var new_hp := int(p[2])
-			if first or (health <= 0 and new_hp > 0) or next_state == 1 and state == 0:
+			if first or restarted or (health <= 0 and new_hp > 0) or next_state == 1 and state == 0:
 				yaw = float(p[5]) * 0.01
 				pitch = 0.0
 				velocity = Vector3.ZERO
@@ -561,16 +569,16 @@ func accept_snapshot(message: String) -> bool:
 				reconcile(at, int(header[3]), tick - previous_tick)
 			health = new_hp
 			if next_state < 2:
-				view.set_gear(int(p[3]))
+				view.set_gear(gear_id)
 			vitals.text = "%03d  INTEGRITY    /    %s" % [health, "CYAN" if team == 0 else "AMBER"]
 			var kit := PackedStringArray()
 			for i in 6:
 				if int(p[4]) & (1 << i):
 					var tag := str(i + 1)
-					if i == int(p[3]):
+					if i == gear_id:
 						tag = "[%s]" % tag
 					kit.append(tag)
-			equipment.text = "%s  /  %s" % [View.GEAR[int(p[3])], "  ".join(kit)]
+			equipment.text = "%s  /  %s" % [View.GEAR[gear_id], "  ".join(kit)]
 			continue
 		all_active[id] = true
 		var visible_body := int(p[2]) > 0
@@ -613,12 +621,14 @@ func accept_snapshot(message: String) -> bool:
 	elif owner >= 0:
 		message_text = "%s LINKING  /  %s OF %s" % ["CYAN" if owner == 0 else "AMBER", header[8 + owner], header[16]]
 	objective_label.text = message_text
-	var hue: Color = view.accent if owner < 0 else View.SIDES[owner]
+	var hue: Color = view.accent if owner not in [0, 1] else View.SIDES[owner]
 	view.pad_surface.albedo_color = hue
 	view.pad_surface.emission = hue
 	view.cell.visible = mode == "capture"
 	if view.cell.visible:
-		view.cell.position = point(header[18].split(","), 0) + Vector3.UP * 0.9
+		var cell_fields := header[18].split(",")
+		if cell_fields.size() == 3:
+			view.cell.position = point(cell_fields, 0) + Vector3.UP * 0.9
 	crosshair.visible = player_id >= 0 and next_state < 2 and health > 0
 	view.prop.visible = crosshair.visible
 	if player_id < 0:
@@ -640,6 +650,8 @@ func finish_smoke(won: bool) -> void:
 		await RenderingServer.frame_post_draw
 		get_viewport().get_texture().get_image().save_png(match_capture_path)
 	view.sound.stop()
+	view.sound.stream = null
+	await get_tree().create_timer(0.08).timeout
 	get_tree().quit(0 if won else 1)
 
 func update_props(parts: PackedStringArray) -> void:
@@ -687,7 +699,7 @@ func update_events(events: String) -> void:
 		if kind in [1, 4, 7, 9] and not sound_off:
 			view.play_sound(kind, value, at, local)
 		if kind == 1 and local and not reduced:
-			view.kick = 1.25 if value == 2 else (0.72 if value < 2 else 0.36)
+			view.animate_gear(clampi(value, 0, 5))
 		elif kind in [7, 10] and not reduced:
 			view.impact(at, kind == 7)
 		elif kind == 2 and local:

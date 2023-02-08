@@ -27,6 +27,23 @@ func begin() -> void:
 	root.add_child(game)
 	game.sound_off = true
 	deadline = Time.get_ticks_msec() + 30000
+	if mode == "gear":
+		var checksums := {}
+		var transforms := {}
+		for id in 6:
+			game.view.set_gear(id)
+			game.view.synthesize_sound(1, id)
+			var hasher := HashingContext.new()
+			hasher.start(HashingContext.HASH_SHA256)
+			hasher.update(game.view.audio_samples["1/%d" % id].data)
+			checksums[hasher.finish().hex_encode()] = true
+			game.view.animate_gear(id)
+			game.view._process(0.06)
+			game.view._process(0.06)
+			transforms[str(game.view.prop.transform)] = true
+		print("GEAR_CUES ", JSON.stringify({"audio": checksums.size(), "animation": transforms.size()}))
+		quit(0 if checksums.size() == 6 and transforms.size() == 6 else 1)
+		return
 	if mode == "replay":
 		game.open_replay(endpoint)
 		if not game.replaying:
