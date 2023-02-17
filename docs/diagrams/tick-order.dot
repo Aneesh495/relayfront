@@ -1,0 +1,18 @@
+digraph Relayfront {
+  graph [rankdir=TB, labelloc=t, label="Authoritative tick order", bgcolor="#101d29", fontcolor="#ebf3f6", fontname="Helvetica", fontsize=18, pad=0.27];
+  node [shape=box, style="rounded,filled", color="#426070", fillcolor="#253644", fontcolor="#eef7f8", fontname="Helvetica", fontsize=11, margin="0.14,0.12"];
+  edge [color="#92aab7", arrowsize=0.72];
+  n0 [label="Advance tick"];
+  n1 [label="Spawns and movement"];
+  n2 [label="Capture poses"];
+  n3 [label="Resolve gear actions"];
+  n4 [label="Advance projectiles"];
+  n5 [label="Score objectives"];
+  n6 [label="Round verdict"];
+  n0 -> n1;
+  n1 -> n2;
+  n2 -> n3;
+  n3 -> n4;
+  n4 -> n5;
+  n5 -> n6;
+}

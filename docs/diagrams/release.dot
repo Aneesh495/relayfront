@@ -1,0 +1,17 @@
+digraph Relayfront {
+  graph [rankdir=LR, labelloc=t, label="Preview artifact verification", bgcolor="#101d29", fontcolor="#ebf3f6", fontname="Helvetica", fontsize=18, pad=0.27];
+  node [shape=box, style="rounded,filled", color="#426070", fillcolor="#253644", fontcolor="#eef7f8", fontname="Helvetica", fontsize=11, margin="0.14,0.12"];
+  edge [color="#92aab7", arrowsize=0.72];
+  n0 [label="Tagged commit"];
+  n1 [label="Linux and macOS builds"];
+  n2 [label="Unpack and test"];
+  n3 [label="Attach to draft"];
+  n4 [label="Verify hosted digests"];
+  n5 [label="Publish prerelease"];
+  n0 -> n1;
+  n1 -> n2;
+  n2 -> n3;
+  n3 -> n4;
+  n4 -> n5;
+  n0 -> n5;
+}

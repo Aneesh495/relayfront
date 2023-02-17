@@ -64,6 +64,9 @@ Enter the same address and code in the desktop lobby panel. Select **Join** or *
 ## Engineering notes
 
 - [Authority and evidence](docs/architecture.md)
+- [Architecture decisions](docs/decisions.md)
+- [Editable and rendered diagrams](docs/diagrams/README.md)
+- [Source walkthroughs](docs/walkthroughs.md)
 - [Arena authoring](docs/maps.md)
 - [Wire and replay format](docs/protocol.md)
 - [Operations and verification](docs/runbook.md)
