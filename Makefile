@@ -6,8 +6,10 @@ CONTENT := client/content
 SERVER := $(wildcard server/*.cpp)
 OUT ?= .build/evidence
 GEAR_TEST := .build/gear-scenarios
+BOT_TEST := .build/bot-eval
+BOT_OUT ?= .build/bot-evidence
 
-.PHONY: bootstrap demo test gear-test acceptance verify release
+.PHONY: bootstrap demo test gear-test bot-eval acceptance verify release
 bootstrap: $(NATIVE)
 $(NATIVE): $(SERVER) $(wildcard server/*.hpp)
 	mkdir -p .build
@@ -17,11 +19,18 @@ $(GEAR_TEST): tests/gear.cpp server/match.cpp server/world.cpp $(wildcard server
 	mkdir -p .build
 	$(CXX) $(CXXFLAGS) -Iserver $(filter %.cpp,$^) -o $@
 
+$(BOT_TEST): tests/bot_eval.cpp server/match.cpp server/world.cpp $(wildcard server/*.hpp)
+	mkdir -p .build
+	$(CXX) $(CXXFLAGS) -Iserver $(filter %.cpp,$^) -o $@
+
 demo: bootstrap
 	RELAYFRONT_SERVER="$(CURDIR)/$(NATIVE)" "$(GODOT)" --path client
 
 gear-test: $(GEAR_TEST)
 	$(GEAR_TEST) $(CONTENT)/switchyard.arena
+
+bot-eval: $(BOT_TEST)
+	python3 tools/bot_eval.py $(BOT_TEST) $(CONTENT) $(BOT_OUT)
 
 test: bootstrap gear-test
 	$(NATIVE) --content $(CONTENT) --validate

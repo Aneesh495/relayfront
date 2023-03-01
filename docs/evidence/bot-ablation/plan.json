@@ -1,0 +1,482 @@
+[
+  {
+    "map": "coldvault",
+    "mode": "control",
+    "replicate": 0,
+    "seed": 541680926,
+    "arms": [
+      1,
+      0
+    ]
+  },
+  {
+    "map": "coldvault",
+    "mode": "control",
+    "replicate": 1,
+    "seed": 812034366,
+    "arms": [
+      1,
+      0
+    ]
+  },
+  {
+    "map": "coldvault",
+    "mode": "control",
+    "replicate": 2,
+    "seed": 2028462865,
+    "arms": [
+      1,
+      0
+    ]
+  },
+  {
+    "map": "coldvault",
+    "mode": "control",
+    "replicate": 3,
+    "seed": 338943824,
+    "arms": [
+      0,
+      1
+    ]
+  },
+  {
+    "map": "coldvault",
+    "mode": "capture",
+    "replicate": 0,
+    "seed": 997205561,
+    "arms": [
+      0,
+      1
+    ]
+  },
+  {
+    "map": "coldvault",
+    "mode": "capture",
+    "replicate": 1,
+    "seed": 91609775,
+    "arms": [
+      1,
+      0
+    ]
+  },
+  {
+    "map": "coldvault",
+    "mode": "capture",
+    "replicate": 2,
+    "seed": 711200101,
+    "arms": [
+      1,
+      0
+    ]
+  },
+  {
+    "map": "coldvault",
+    "mode": "capture",
+    "replicate": 3,
+    "seed": 437575323,
+    "arms": [
+      1,
+      0
+    ]
+  },
+  {
+    "map": "glasshouse",
+    "mode": "control",
+    "replicate": 0,
+    "seed": 2039369450,
+    "arms": [
+      1,
+      0
+    ]
+  },
+  {
+    "map": "glasshouse",
+    "mode": "control",
+    "replicate": 1,
+    "seed": 432924495,
+    "arms": [
+      0,
+      1
+    ]
+  },
+  {
+    "map": "glasshouse",
+    "mode": "control",
+    "replicate": 2,
+    "seed": 1186726459,
+    "arms": [
+      0,
+      1
+    ]
+  },
+  {
+    "map": "glasshouse",
+    "mode": "control",
+    "replicate": 3,
+    "seed": 1575113502,
+    "arms": [
+      1,
+      0
+    ]
+  },
+  {
+    "map": "glasshouse",
+    "mode": "capture",
+    "replicate": 0,
+    "seed": 1823238526,
+    "arms": [
+      1,
+      0
+    ]
+  },
+  {
+    "map": "glasshouse",
+    "mode": "capture",
+    "replicate": 1,
+    "seed": 824195848,
+    "arms": [
+      0,
+      1
+    ]
+  },
+  {
+    "map": "glasshouse",
+    "mode": "capture",
+    "replicate": 2,
+    "seed": 1440815736,
+    "arms": [
+      0,
+      1
+    ]
+  },
+  {
+    "map": "glasshouse",
+    "mode": "capture",
+    "replicate": 3,
+    "seed": 375437043,
+    "arms": [
+      1,
+      0
+    ]
+  },
+  {
+    "map": "nightgrid",
+    "mode": "control",
+    "replicate": 0,
+    "seed": 91733841,
+    "arms": [
+      0,
+      1
+    ]
+  },
+  {
+    "map": "nightgrid",
+    "mode": "control",
+    "replicate": 1,
+    "seed": 1830458148,
+    "arms": [
+      1,
+      0
+    ]
+  },
+  {
+    "map": "nightgrid",
+    "mode": "control",
+    "replicate": 2,
+    "seed": 859927295,
+    "arms": [
+      1,
+      0
+    ]
+  },
+  {
+    "map": "nightgrid",
+    "mode": "control",
+    "replicate": 3,
+    "seed": 1781429852,
+    "arms": [
+      0,
+      1
+    ]
+  },
+  {
+    "map": "nightgrid",
+    "mode": "capture",
+    "replicate": 0,
+    "seed": 892273969,
+    "arms": [
+      0,
+      1
+    ]
+  },
+  {
+    "map": "nightgrid",
+    "mode": "capture",
+    "replicate": 1,
+    "seed": 1457704701,
+    "arms": [
+      0,
+      1
+    ]
+  },
+  {
+    "map": "nightgrid",
+    "mode": "capture",
+    "replicate": 2,
+    "seed": 268500750,
+    "arms": [
+      0,
+      1
+    ]
+  },
+  {
+    "map": "nightgrid",
+    "mode": "capture",
+    "replicate": 3,
+    "seed": 290366656,
+    "arms": [
+      0,
+      1
+    ]
+  },
+  {
+    "map": "siltworks",
+    "mode": "control",
+    "replicate": 0,
+    "seed": 1123727780,
+    "arms": [
+      1,
+      0
+    ]
+  },
+  {
+    "map": "siltworks",
+    "mode": "control",
+    "replicate": 1,
+    "seed": 150542496,
+    "arms": [
+      0,
+      1
+    ]
+  },
+  {
+    "map": "siltworks",
+    "mode": "control",
+    "replicate": 2,
+    "seed": 34824236,
+    "arms": [
+      1,
+      0
+    ]
+  },
+  {
+    "map": "siltworks",
+    "mode": "control",
+    "replicate": 3,
+    "seed": 1992797864,
+    "arms": [
+      0,
+      1
+    ]
+  },
+  {
+    "map": "siltworks",
+    "mode": "capture",
+    "replicate": 0,
+    "seed": 944416021,
+    "arms": [
+      1,
+      0
+    ]
+  },
+  {
+    "map": "siltworks",
+    "mode": "capture",
+    "replicate": 1,
+    "seed": 195998706,
+    "arms": [
+      1,
+      0
+    ]
+  },
+  {
+    "map": "siltworks",
+    "mode": "capture",
+    "replicate": 2,
+    "seed": 225149485,
+    "arms": [
+      0,
+      1
+    ]
+  },
+  {
+    "map": "siltworks",
+    "mode": "capture",
+    "replicate": 3,
+    "seed": 227548932,
+    "arms": [
+      1,
+      0
+    ]
+  },
+  {
+    "map": "spillway",
+    "mode": "control",
+    "replicate": 0,
+    "seed": 1753867116,
+    "arms": [
+      1,
+      0
+    ]
+  },
+  {
+    "map": "spillway",
+    "mode": "control",
+    "replicate": 1,
+    "seed": 1390374527,
+    "arms": [
+      1,
+      0
+    ]
+  },
+  {
+    "map": "spillway",
+    "mode": "control",
+    "replicate": 2,
+    "seed": 220721625,
+    "arms": [
+      0,
+      1
+    ]
+  },
+  {
+    "map": "spillway",
+    "mode": "control",
+    "replicate": 3,
+    "seed": 928117763,
+    "arms": [
+      0,
+      1
+    ]
+  },
+  {
+    "map": "spillway",
+    "mode": "capture",
+    "replicate": 0,
+    "seed": 768711429,
+    "arms": [
+      1,
+      0
+    ]
+  },
+  {
+    "map": "spillway",
+    "mode": "capture",
+    "replicate": 1,
+    "seed": 1078213829,
+    "arms": [
+      1,
+      0
+    ]
+  },
+  {
+    "map": "spillway",
+    "mode": "capture",
+    "replicate": 2,
+    "seed": 1923757259,
+    "arms": [
+      0,
+      1
+    ]
+  },
+  {
+    "map": "spillway",
+    "mode": "capture",
+    "replicate": 3,
+    "seed": 1200079265,
+    "arms": [
+      1,
+      0
+    ]
+  },
+  {
+    "map": "switchyard",
+    "mode": "control",
+    "replicate": 0,
+    "seed": 1304907236,
+    "arms": [
+      0,
+      1
+    ]
+  },
+  {
+    "map": "switchyard",
+    "mode": "control",
+    "replicate": 1,
+    "seed": 946716105,
+    "arms": [
+      0,
+      1
+    ]
+  },
+  {
+    "map": "switchyard",
+    "mode": "control",
+    "replicate": 2,
+    "seed": 284427578,
+    "arms": [
+      1,
+      0
+    ]
+  },
+  {
+    "map": "switchyard",
+    "mode": "control",
+    "replicate": 3,
+    "seed": 124148894,
+    "arms": [
+      1,
+      0
+    ]
+  },
+  {
+    "map": "switchyard",
+    "mode": "capture",
+    "replicate": 0,
+    "seed": 268355632,
+    "arms": [
+      0,
+      1
+    ]
+  },
+  {
+    "map": "switchyard",
+    "mode": "capture",
+    "replicate": 1,
+    "seed": 868421897,
+    "arms": [
+      0,
+      1
+    ]
+  },
+  {
+    "map": "switchyard",
+    "mode": "capture",
+    "replicate": 2,
+    "seed": 758696753,
+    "arms": [
+      0,
+      1
+    ]
+  },
+  {
+    "map": "switchyard",
+    "mode": "capture",
+    "replicate": 3,
+    "seed": 2092680008,
+    "arms": [
+      1,
+      0
+    ]
+  }
+]

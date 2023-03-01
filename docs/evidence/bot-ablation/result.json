@@ -1,0 +1,75 @@
+{
+  "runtime_seconds": 0.785,
+  "plan_sha256": "7e5961f31464a014e616b6e1477082310ae30d527c206b53ef304f7cc509f254",
+  "matches": 96,
+  "results": {
+    "control": {
+      "objective": {
+        "rounds": 24,
+        "median": {
+          "pad_ticks": 827.0,
+          "contested_ticks": 47.5,
+          "carrier_ticks": 0.0,
+          "escort_ticks": 0.0,
+          "kills": 49.0,
+          "score_a": 9.5,
+          "score_b": 9.0
+        },
+        "goals": 397,
+        "stall_share": 0.0,
+        "aim_degrees": 1.1802141390437078,
+        "escort_share": 0.0
+      },
+      "chase": {
+        "rounds": 24,
+        "median": {
+          "pad_ticks": 364.0,
+          "contested_ticks": 5.0,
+          "carrier_ticks": 0.0,
+          "escort_ticks": 0.0,
+          "kills": 44.5,
+          "score_a": 2.0,
+          "score_b": 1.0
+        },
+        "goals": 89,
+        "stall_share": 0.004335608189482136,
+        "aim_degrees": 1.7125197194123314,
+        "escort_share": 0.0
+      }
+    },
+    "capture": {
+      "objective": {
+        "rounds": 24,
+        "median": {
+          "pad_ticks": 238.5,
+          "contested_ticks": 30.0,
+          "carrier_ticks": 505.5,
+          "escort_ticks": 317.5,
+          "kills": 46.5,
+          "score_a": 4.0,
+          "score_b": 4.0
+        },
+        "goals": 183,
+        "stall_share": 0.0009911884258290973,
+        "aim_degrees": 1.110965413006221,
+        "escort_share": 0.6471985583224116
+      },
+      "chase": {
+        "rounds": 24,
+        "median": {
+          "pad_ticks": 369.5,
+          "contested_ticks": 2.0,
+          "carrier_ticks": 412.0,
+          "escort_ticks": 106.0,
+          "kills": 45.0,
+          "score_a": 0.0,
+          "score_b": 0.0
+        },
+        "goals": 7,
+        "stall_share": 0.004461180772211514,
+        "aim_degrees": 1.6936142721669036,
+        "escort_share": 0.3331427264409881
+      }
+    }
+  }
+}
