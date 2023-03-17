@@ -6,6 +6,8 @@ A stale `.partial` recording can be retained for diagnosis. Choose a fresh recor
 
 Run the bounded loopback campaign with `make acceptance OUT=.build/arena-evidence`. The verifier checks source and artifact hashes when given `--source` and `--server`. Four controls alter the score, objective owner, objective progress and winner, then rewrite the checksum. Each must reach semantic rejection.
 
+Use `python3 tools/mode_matrix.py . .build/mode-matrix` after building the authority to check spectator admission, content rejection, voluntary leave, fresh rejoin and a replay-verified draw in each mode.
+
 A longer stress run uses repeating rounds and sends inputs through sixteen UDP clients. The command runs in real time.
 
 ```sh

@@ -1,0 +1,59 @@
+{
+  "source": "7d465753997cc71f1c91e2e7317734ae227a0b36",
+  "profile": "one-host loopback sustained by keepalives; application-layer leave and fresh admission",
+  "server_sha256": "d3ba3d23bd3171852bfb29ccede5c8032cf1ec068fef687292f0037ca08bb215",
+  "scenarios": [
+    {
+      "mode": "drill",
+      "spectator": true,
+      "version_rejection": true,
+      "voluntary_leave": true,
+      "fresh_rejoin": true,
+      "draw": [
+        0,
+        0,
+        -1
+      ],
+      "server_summary": "SUMMARY 300 0 0 -1 0 0 0 1 0 2 1 0 13624"
+    },
+    {
+      "mode": "control",
+      "spectator": true,
+      "version_rejection": true,
+      "voluntary_leave": true,
+      "fresh_rejoin": true,
+      "draw": [
+        0,
+        0,
+        -1
+      ],
+      "server_summary": "SUMMARY 300 0 0 -1 0 0 0 1 0 3 1 0 3734"
+    },
+    {
+      "mode": "capture",
+      "spectator": true,
+      "version_rejection": true,
+      "voluntary_leave": true,
+      "fresh_rejoin": true,
+      "draw": [
+        0,
+        0,
+        -1
+      ],
+      "server_summary": "SUMMARY 300 0 0 -1 0 0 0 1 0 3 1 0 980"
+    },
+    {
+      "mode": "free",
+      "spectator": true,
+      "version_rejection": true,
+      "voluntary_leave": true,
+      "fresh_rejoin": true,
+      "draw": [
+        0,
+        0,
+        -1
+      ],
+      "server_summary": "SUMMARY 300 0 0 -1 0 0 0 1 0 3 1 0 1194"
+    }
+  ]
+}
