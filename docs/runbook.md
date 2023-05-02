@@ -6,7 +6,7 @@ A stale `.partial` recording can be retained for diagnosis. Choose a fresh recor
 
 Run the bounded loopback campaign with `make acceptance OUT=.build/arena-evidence`. The verifier checks source and artifact hashes when given `--source` and `--server`. Four controls alter the score, objective owner, objective progress and winner, then rewrite the checksum. Each must reach semantic rejection.
 
-Use `python3 tools/mode_matrix.py . .build/mode-matrix` after building the authority to check spectator admission, content rejection, voluntary leave, fresh rejoin and a replay-verified draw in each mode.
+Use `python3 tools/mode_matrix.py . .build/mode-matrix` after building the authority to check spectator admission, content rejection, voluntary leave, silent lease expiration, fresh rejoin and a replay-verified draw in each mode. The test also sends keepalives without input and checks that movement stops.
 
 A longer stress run uses repeating rounds and sends inputs through sixteen UDP clients. The command runs in real time.
 
@@ -16,7 +16,7 @@ python3 tools/acceptance.py --server .build/relayfront-server --content client/c
 python3 tools/verify.py .build/hour-evidence --source . --server .build/relayfront-server --negative-controls
 ```
 
-The load tool measures server update duration, snapshot gaps and accepted inputs. The desktop does not export per-frame correction telemetry in this preview.
+The load tool measures server update duration, snapshot gaps and accepted inputs. The paired desktop probe records frame intervals and correction magnitudes for each client. Use `--render-first` and the [desktop timing workload](desktop-performance.md) for graphical measurements.
 
 Run the bot-filled desktop pair on one host with the following command. Its output includes both visible receipts, the server counters and an independently checked recording. Keep the output from every trial when comparing profiles.
 

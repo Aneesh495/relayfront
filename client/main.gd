@@ -1,5 +1,7 @@
 extends Node3D
 
+signal position_correction(meters: float, snapped: bool)
+
 const View = preload("res://arena_view.gd")
 const INK := Color("#e8f1f4")
 const SUB := Color("#a8bac7")
@@ -72,6 +74,7 @@ var poses: Dictionary = {}
 var barriers: Array[MeshInstance3D] = []
 var projectiles: Array[MeshInstance3D] = []
 var campaign: Array = []
+var profile_directory := "user://"
 var unlocked := 0
 var replay_frames: PackedStringArray
 var replay_index := 0
@@ -92,8 +95,8 @@ func _ready() -> void:
 	var manifest: Variant = JSON.parse_string(FileAccess.get_file_as_string("res://content/campaign.json"))
 	if manifest is Array:
 		campaign = manifest
-	if FileAccess.file_exists("user://campaign.txt"):
-		unlocked = clampi(FileAccess.get_file_as_string("user://campaign.txt").to_int(), 0, campaign.size() - 1)
+	if not campaign.is_empty():
+		unlocked = clampi(saved_mission(), 0, campaign.size() - 1)
 	build_interface()
 	for arg in OS.get_cmdline_user_args():
 		if arg == "--smoke":
@@ -415,7 +418,7 @@ func start_local(id: String, mode: String, bots: int, target: int, seconds: int,
 	port = randi_range(31000, 53000)
 	code = "r" + str(randi())
 	var stamp := str(Time.get_unix_time_from_system()).replace(".", "_")
-	var recording := ProjectSettings.globalize_path("user://%s_%s.rfr" % [id, stamp])
+	var recording := ProjectSettings.globalize_path(profile_directory.path_join("%s_%s.rfr" % [id, stamp]))
 	var args := PackedStringArray(["--port", str(port), "--code", code, "--content", maps, "--map", id,
 		"--mode", mode, "--bots", str(bots), "--target", str(target), "--seconds", str(seconds),
 		"--skill", str(skill), "--exit-ticks", str((seconds + 38) * 30), "--record", recording])
@@ -490,6 +493,7 @@ func leave_round() -> void:
 	replaying = false
 	replay_frames = PackedStringArray()
 	state = -1
+	player_id = -1
 	aiming = false
 	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 	hud.hide()
@@ -497,6 +501,7 @@ func leave_round() -> void:
 	receipt.hide()
 	replay_slider.hide()
 	view.prop.hide()
+	poses.clear()
 	barriers.clear()
 	projectiles.clear()
 	view.map_id = ""
@@ -519,6 +524,10 @@ func accept_snapshot(message: String) -> bool:
 	if header.size() != 19 or header[0] != "S" or header[1] != "1":
 		return false
 	var tick := int(header[2])
+	var next_state := int(header[5])
+	var owner := int(header[10])
+	if next_state not in [0, 1, 2] or owner not in [-1, 0, 1] or header[6] not in MODES:
+		return false
 	if tick <= last_tick:
 		return true
 	if not view.load_map(header[13]) or view.fingerprint != header[14]:
@@ -537,8 +546,7 @@ func accept_snapshot(message: String) -> bool:
 		aiming = header[4] != "-1" and not replaying
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED if aiming and not smoke else Input.MOUSE_MODE_VISIBLE
 	player_id = int(header[4])
-	var next_state := int(header[5])
-	var restarted := state == 2 and next_state == 0 and not replaying
+	var restarted := state == 2 and next_state < 2 and not replaying
 	if restarted:
 		receipt.hide()
 		aiming = player_id >= 0
@@ -608,7 +616,6 @@ func accept_snapshot(message: String) -> bool:
 		score_pair = "LEAD %02d" % (0 if ranks.is_empty() else ranks[-1])
 	score.text = "%s      %s      %s" % [view.title_text.to_upper(), score_pair, clock]
 	var present := int(header[11])
-	var owner := int(header[10])
 	var message_text := "RELAY OPEN"
 	if next_state == 0:
 		message_text = "WARMUP"
@@ -722,11 +729,14 @@ func reconcile(at: Vector3, acknowledged: int, elapsed: int) -> void:
 	var rebuilt := at
 	for item in pending:
 		rebuilt = approximate(rebuilt, item[1])
-	if predicted.distance_to(rebuilt) > 1.7:
+	var correction := predicted.distance_to(rebuilt)
+	var snapped := correction > 1.7
+	if snapped:
 		predicted = rebuilt
 	else:
 		predicted = predicted.lerp(rebuilt, 0.43)
 	predicted.y = at.y
+	position_correction.emit(correction, snapped)
 
 func approximate(from: Vector3, movement: Vector3) -> Vector3:
 	var at := from
@@ -765,9 +775,27 @@ func round_result(mode: String, winner: int, score_pair: String) -> void:
 	next_button.visible = won and mission_index >= 0 and mission_index + 1 < campaign.size()
 	if won and mission_index >= 0 and mission_index == unlocked and unlocked + 1 < campaign.size():
 		unlocked += 1
-		var save := FileAccess.open("user://campaign.txt", FileAccess.WRITE)
-		if save:
-			save.store_string(str(unlocked))
+		if not save_mission():
+			note("CAMPAIGN PROGRESS COULD NOT BE SAVED")
+
+func saved_mission() -> int:
+	var path := profile_directory.path_join("campaign.txt")
+	return FileAccess.get_file_as_string(path).to_int() if FileAccess.file_exists(path) else 0
+
+func save_mission() -> bool:
+	var path := ProjectSettings.globalize_path(profile_directory.path_join("campaign.txt"))
+	var temporary := "%s.%d.%d.partial" % [path, OS.get_process_id(), Time.get_ticks_usec()]
+	var file := FileAccess.open(temporary, FileAccess.WRITE)
+	if file == null:
+		return false
+	file.store_string(str(maxi(unlocked, saved_mission())))
+	file.flush()
+	var written := file.get_error() == OK
+	file.close()
+	if written and DirAccess.rename_absolute(temporary, path) == OK:
+		return true
+	DirAccess.remove_absolute(temporary)
+	return false
 
 func note(value: String) -> void:
 	feedback.text = value
@@ -904,8 +932,8 @@ func _process(delta: float) -> void:
 				leave_round()
 				hint.text = reason
 				break
-			last_packet_ms = now
-			accept_snapshot(message)
+			if accept_snapshot(message):
+				last_packet_ms = now
 			if udp == null:
 				break
 		if udp != null and joining and now - last_hello_ms > 350:
