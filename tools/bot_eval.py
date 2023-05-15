@@ -19,6 +19,7 @@ def main():
     parser.add_argument("driver", type=Path)
     parser.add_argument("maps", type=Path)
     parser.add_argument("destination", type=Path)
+    parser.add_argument("--skill", type=int, choices=range(3), default=1)
     args = parser.parse_args()
     args.destination.mkdir(parents=True)
     randomize = random.Random(646364033)
@@ -37,7 +38,7 @@ def main():
     for trial_id, test in enumerate(trials):
         for arm, implementation in zip("AB", test["arms"], strict=True):
             argv = [str(args.driver.resolve()), str(args.maps / (test["map"] + ".arena")),
-                    test["mode"], str(test["seed"]), str(implementation)]
+                    test["mode"], str(test["seed"]), str(implementation), str(args.skill)]
             data = subprocess.check_output(argv, text=True, timeout=15).strip().split(",")
             values = [float(v) if "." in v else int(v) for v in data]
             outputs.append({"trial": trial_id, "arm": arm, "map": test["map"], "mode": test["mode"],
@@ -64,7 +65,7 @@ def main():
                 "escort_share": sums["escort_ticks"] / max(1, sums["carrier_ticks"]),
             }
     result = {"runtime_seconds": round(time.monotonic() - started, 3), "plan_sha256": commitment,
-              "matches": len(outputs), "results": grouped}
+              "skill": args.skill, "matches": len(outputs), "results": grouped}
     (args.destination / "result.json").write_text(json.dumps(result, indent=2) + "\n")
     print(json.dumps(result, indent=2))
 

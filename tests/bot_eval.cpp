@@ -9,12 +9,14 @@
 using namespace rf;
 
 int main(int argc,char** argv) {
-    if (argc!=5) return 2;
+    if (argc!=5 && argc!=6) return 2;
     const auto map=read_arena(argv[1]);
     const auto mode=parse_mode(argv[2]);
     const auto seed=static_cast<std::uint32_t>(std::stoul(argv[3]));
     const bool chase=std::string_view(argv[4])=="1";
-    Match match(map,Rules{mode,36,200,1,chase,seed});
+    const int skill=argc==6 ? std::stoi(argv[5]) : 1;
+    if (skill<0 || skill>2) return 2;
+    Match match(map,Rules{mode,36,200,skill,chase,seed});
     for (int slot=0;slot<8;++slot) match.add(slot,true);
     unsigned pad=0,contest=0,carried=0,escorted=0,attacks=0,pressure=0,stall=0,steer=0;
     unsigned maxTeamHold=0, teamHold=0;
