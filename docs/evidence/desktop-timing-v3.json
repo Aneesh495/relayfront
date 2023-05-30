@@ -1,0 +1,144 @@
+{
+  "code_revision": "b8bc1af8d9d126b707b89d74d802a8b683de015c",
+  "platform": "macOS-26.7.2-arm64-arm-64bit-Mach-O",
+  "host": "Apple M2",
+  "engine": "Godot 4.8 stable official 6b1d9928d",
+  "workload": "12 seconds of live control on Switchyard, one rendered desktop, one headless desktop, two fill bots, one host",
+  "floors": {
+    "p95_frame_ms": 33.34,
+    "p95_correction_m": 0.75,
+    "min_frames": 200,
+    "min_corrections": 80
+  },
+  "trials": [
+    {
+      "trial": 1,
+      "authority_sha256": "28a2fd1d4f0421d14f1a9444f7dad24cd562cba2a1d23ef6f829f7485d8ba002",
+      "rendered": {
+        "display": "macOS",
+        "rendering_method": "gl_compatibility",
+        "window": [
+          1152,
+          720
+        ],
+        "processor": "Apple M2",
+        "frame_ms": {
+          "samples": 1436,
+          "p50": 8.335,
+          "p95": 11.256,
+          "p99": 12.922,
+          "max": 37.759
+        },
+        "correction_m": {
+          "samples": 172,
+          "p50": 0.0856,
+          "p95": 0.4974,
+          "p99": 0.6756,
+          "max": 0.7205
+        },
+        "hard_corrections": 0
+      },
+      "result": [
+        4,
+        3,
+        0
+      ],
+      "transport": [
+        {
+          "datagrams": 603,
+          "dropped": 24
+        },
+        {
+          "datagrams": 749,
+          "dropped": 27
+        }
+      ]
+    },
+    {
+      "trial": 2,
+      "authority_sha256": "28a2fd1d4f0421d14f1a9444f7dad24cd562cba2a1d23ef6f829f7485d8ba002",
+      "rendered": {
+        "display": "macOS",
+        "rendering_method": "gl_compatibility",
+        "window": [
+          1152,
+          720
+        ],
+        "processor": "Apple M2",
+        "frame_ms": {
+          "samples": 1438,
+          "p50": 8.34,
+          "p95": 10.165,
+          "p99": 10.542,
+          "max": 35.818
+        },
+        "correction_m": {
+          "samples": 173,
+          "p50": 0.1262,
+          "p95": 0.6374,
+          "p99": 0.7869,
+          "max": 0.839
+        },
+        "hard_corrections": 0
+      },
+      "result": [
+        4,
+        3,
+        0
+      ],
+      "transport": [
+        {
+          "datagrams": 628,
+          "dropped": 24
+        },
+        {
+          "datagrams": 749,
+          "dropped": 27
+        }
+      ]
+    },
+    {
+      "trial": 3,
+      "authority_sha256": "28a2fd1d4f0421d14f1a9444f7dad24cd562cba2a1d23ef6f829f7485d8ba002",
+      "rendered": {
+        "display": "macOS",
+        "rendering_method": "gl_compatibility",
+        "window": [
+          1152,
+          720
+        ],
+        "processor": "Apple M2",
+        "frame_ms": {
+          "samples": 1438,
+          "p50": 8.339,
+          "p95": 12.899,
+          "p99": 13.236,
+          "max": 37.157
+        },
+        "correction_m": {
+          "samples": 171,
+          "p50": 0.0319,
+          "p95": 0.495,
+          "p99": 1.1442,
+          "max": 1.3343
+        },
+        "hard_corrections": 0
+      },
+      "result": [
+        4,
+        3,
+        0
+      ],
+      "transport": [
+        {
+          "datagrams": 630,
+          "dropped": 24
+        },
+        {
+          "datagrams": 749,
+          "dropped": 27
+        }
+      ]
+    }
+  ]
+}
