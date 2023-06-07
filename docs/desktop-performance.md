@@ -16,6 +16,19 @@ All three Apple M2 trials passed. All receipts and independent replays agreed on
 
 [Machine-readable summary](evidence/desktop-timing-v3.json) and [raw client samples and recordings](evidence/desktop-timing-v3.tar.gz).
 
+## Short server follow-up
+
+A separate loopback check held 16 scripted UDP clients under the load harness's seeded delay and loss profile for 90.039 seconds. The authority completed two rounds, accepted 21,955 inputs, ran 2,794 ticks, and recorded zero late updates. Its largest update was 7.523 ms. Monotonic and wall elapsed times agreed within one millisecond. The host used `caffeinate -i` for the test process. [Raw short-run counters](evidence/soak90-preview3.json)
+
+The short run leaves the earlier hour-run timing outlier open. To repeat with the same workload length and also verify the baseline recordings, run the acceptance harness with a fresh output path.
+
+```sh
+make bootstrap
+python3 tools/acceptance.py --server .build/relayfront-server --content client/content \
+  --out .build/short-soak --soak-seconds 90
+python3 tools/verify.py .build/short-soak --source . --server .build/relayfront-server --negative-controls
+```
+
 ```sh
 make bootstrap
 for trial in 1 2 3; do

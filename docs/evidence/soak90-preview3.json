@@ -1,0 +1,167 @@
+{
+  "ticks": 2794,
+  "cyan": 0,
+  "amber": 0,
+  "winner": -2,
+  "accepted": 21955,
+  "malformed": 3,
+  "stale": 9592,
+  "version": 2,
+  "expired": 0,
+  "joins": 16,
+  "spectators": 1,
+  "late_updates": 0,
+  "peak_update_us": 7523,
+  "name": "soak",
+  "map": "switchyard",
+  "mode": "control",
+  "seconds": 30,
+  "target": 35,
+  "bots": 0,
+  "contested_snapshots": 618,
+  "observed_result": [
+    0,
+    0,
+    -1
+  ],
+  "version_feedback": true,
+  "clients": [
+    {
+      "id": 0,
+      "sent": 2244,
+      "dropped": 267,
+      "received": 1458,
+      "ack": 2251,
+      "snapshot_gaps": 0
+    },
+    {
+      "id": 1,
+      "sent": 2244,
+      "dropped": 273,
+      "received": 1458,
+      "ack": 2250,
+      "snapshot_gaps": 0
+    },
+    {
+      "id": 2,
+      "sent": 2244,
+      "dropped": 257,
+      "received": 1458,
+      "ack": 2252,
+      "snapshot_gaps": 0
+    },
+    {
+      "id": 3,
+      "sent": 2244,
+      "dropped": 250,
+      "received": 1458,
+      "ack": 2252,
+      "snapshot_gaps": 0
+    },
+    {
+      "id": 4,
+      "sent": 2244,
+      "dropped": 259,
+      "received": 1458,
+      "ack": 2251,
+      "snapshot_gaps": 0
+    },
+    {
+      "id": 5,
+      "sent": 2244,
+      "dropped": 270,
+      "received": 1458,
+      "ack": 2249,
+      "snapshot_gaps": 0
+    },
+    {
+      "id": 6,
+      "sent": 2244,
+      "dropped": 267,
+      "received": 1458,
+      "ack": 2251,
+      "snapshot_gaps": 0
+    },
+    {
+      "id": 7,
+      "sent": 2244,
+      "dropped": 255,
+      "received": 1458,
+      "ack": 2251,
+      "snapshot_gaps": 0
+    },
+    {
+      "id": 8,
+      "sent": 2244,
+      "dropped": 292,
+      "received": 1458,
+      "ack": 2252,
+      "snapshot_gaps": 0
+    },
+    {
+      "id": 9,
+      "sent": 2244,
+      "dropped": 278,
+      "received": 1458,
+      "ack": 2249,
+      "snapshot_gaps": 0
+    },
+    {
+      "id": 10,
+      "sent": 2244,
+      "dropped": 248,
+      "received": 1458,
+      "ack": 2248,
+      "snapshot_gaps": 0
+    },
+    {
+      "id": 11,
+      "sent": 2244,
+      "dropped": 295,
+      "received": 1458,
+      "ack": 2252,
+      "snapshot_gaps": 0
+    },
+    {
+      "id": 12,
+      "sent": 2244,
+      "dropped": 286,
+      "received": 1458,
+      "ack": 2253,
+      "snapshot_gaps": 0
+    },
+    {
+      "id": 13,
+      "sent": 2244,
+      "dropped": 283,
+      "received": 1458,
+      "ack": 2253,
+      "snapshot_gaps": 0
+    },
+    {
+      "id": 14,
+      "sent": 2244,
+      "dropped": 272,
+      "received": 1458,
+      "ack": 2250,
+      "snapshot_gaps": 0
+    },
+    {
+      "id": 15,
+      "sent": 2244,
+      "dropped": 264,
+      "received": 1458,
+      "ack": 2252,
+      "snapshot_gaps": 0
+    }
+  ],
+  "impairment": true,
+  "active_players": 16,
+  "completed_rounds": 2,
+  "workload_seconds": 93.147,
+  "continuous_input_seconds": 90.039,
+  "code_revision": "b8bc1af8d9d126b707b89d74d802a8b683de015c",
+  "server_sha256": "28a2fd1d4f0421d14f1a9444f7dad24cd562cba2a1d23ef6f829f7485d8ba002",
+  "monotonic_seconds": 93.15277341695037,
+  "wall_seconds": 93.15253114700317
+}
