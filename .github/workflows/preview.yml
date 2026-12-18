@@ -25,6 +25,16 @@ jobs:
           printf 'RELAYFRONT_GODOT_COPYRIGHT=%s\n' "$RUNNER_TEMP/godot/COPYRIGHT.txt" >> "$GITHUB_ENV"
       - name: Build and test game and server from unpacked bundles
         run: bash tools/package.sh "$GODOT"
+      - name: Check native gear and desktop cues
+        run: |
+          make gear-test
+          "$GODOT" --headless --path client --script "$PWD/tools/desktop_probe.gd" -- --probe=gear | tee .build/package/gear-cues-${{ matrix.platform }}.txt
+          grep -F 'GEAR_CUES {"animation":6,"audio":6}' .build/package/gear-cues-${{ matrix.platform }}.txt
+      - name: Compare paired desktop receipts under jitter
+        if: runner.os == 'macOS'
+        run: |
+          python3 tools/paired.py --godot "$GODOT" --server .build/relayfront-server --out .build/paired
+          tar -C .build -czf .build/package/relayfront-paired-macos-arm64.tar.gz paired
       - name: Run loopback and independent replay tests
         if: runner.os == 'Linux'
         run: |

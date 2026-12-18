@@ -188,6 +188,9 @@ void Match::use_gear(Player& player) {
     }
     const int rewind=std::clamp(player.input.seen,tick-6,tick);
     const auto historyIndex=std::size_t(std::max(0,rewind))%history.size();
+    std::array<int,slots> damageBySlot{};
+    std::optional<Vec> impact;
+    int impactTarget=-1;
     for (int ray=0;ray<weapon.rays;++ray) {
         const int shift=(ray-weapon.rays/2)*weapon.spread;
         const Vec delta=forward(player.input.yaw+shift,player.input.pitch+
@@ -207,9 +210,16 @@ void Match::use_gear(Player& player) {
                 hit=target.id;
             }
         }
-        if (hit>=0) damage(player,players[hit],weapon.damage);
-        if (closest<=1) emit(10,player.id,hit,origin+delta*closest);
+        if (hit>=0) damageBySlot[hit]+=weapon.damage;
+        if (closest<=1 && (!impact || shift==0)) {
+            impact=origin+delta*closest;
+            impactTarget=hit;
+        }
     }
+    for (int id=0;id<slots;++id) {
+        if (damageBySlot[id]) damage(player,players[id],damageBySlot[id]);
+    }
+    if (impact) emit(10,player.id,impactTarget,*impact);
 }
 
 void Match::handle_projectiles(const std::vector<Box>& solids) {

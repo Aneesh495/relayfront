@@ -82,6 +82,7 @@ def main():
     parser.add_argument("--server", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--profile", choices=["direct", "jitter"], default="jitter")
+    parser.add_argument("--seconds", type=int, choices=range(5, 21), default=12, metavar="5..20")
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
     content = root / "client/content"
@@ -96,8 +97,8 @@ def main():
         with ExitStack() as cleanup:
             process = subprocess.Popen([
                 str(args.server.resolve()), "--content", str(content), "--port", "0", "--code", "lab",
-                "--bots", "2", "--seconds", "12", "--target", "30", "--record", str(recording),
-                "--exit-ticks", "540",
+                "--bots", "2", "--seconds", str(args.seconds), "--target", "30", "--record", str(recording),
+                "--exit-ticks", str((args.seconds + 6) * 30),
             ], stdout=subprocess.PIPE, text=True)
             cleanup.callback(stop_process, process)
             with selectors.DefaultSelector() as readiness:
@@ -137,13 +138,16 @@ def main():
         scores = [tuple(map(int, re.search(r"(\d+)\s+:\s+(\d+)$", item["receipt"]).groups())) for item in receipts]
         if any(list(score) != outcome["result"][:2] for score in scores):
             raise RuntimeError("desktop receipts differ from replay")
+        expected_winner = {-1: "DRAW", 0: "CYAN WINS", 1: "AMBER WINS"}[outcome["result"][2]]
+        if any(item["receipt"].splitlines()[0] != expected_winner for item in receipts):
+            raise RuntimeError("desktop winners differ from replay")
         server_score = next(line.split()[2:5] for line in summary.splitlines() if line.startswith("SUMMARY "))
         if list(map(int, server_score)) != outcome["result"]:
             raise RuntimeError("authority differs from replay")
         if len({item["slot"] for item in receipts}) != 2 or not all(
                 item["visible"] and item["contested_frames"] > 0 for item in receipts):
             raise RuntimeError("paired clients did not observe a contested receipt")
-        report = {"profile": args.profile, "transport": [
+        report = {"profile": args.profile, "seconds": args.seconds, "host_count": 1, "bot_fill": 2, "transport": [
             {"datagrams": channel.observed, "dropped": channel.dropped} for channel in channels],
             "server_sha256": sha(args.server), "recording_sha256": sha(recording), "independent": outcome}
         (evidence / "authority.log").write_text(ready + "\n" + summary)
