@@ -95,8 +95,10 @@ def simple_case(server, content, mode, directory):
                 remaining = [spectator] + ([right] if mode != "drill" else [])
                 initial = snapshot_at(spectator, int(header(rejoined)[2]) + 2, [*remaining, left])
                 start_tick = int(header(initial)[2])
-                yaw = player(initial, left_slot)[5]
                 origin = feet(initial, left_slot)
+                # The outer spawn lanes are open along Z. Test input expiration
+                # where a collision cannot make stale movement look neutral.
+                yaw = -18000 if origin[2] < 0 else 0
                 send(left, f"I 1 {start_tick} {yaw} 0 0 100 0 -1")
                 moving = snapshot_at(spectator, start_tick + 12, [*remaining, left])
                 assert math.dist(origin, feet(moving, left_slot)) > .5, "movement command was not applied"

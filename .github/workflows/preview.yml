@@ -53,6 +53,17 @@ jobs:
         run: |
           python3 tools/mode_matrix.py . .build/timeout-evidence
           tar -C .build -czf .build/package/relayfront-timeout-linux-x86_64.tar.gz timeout-evidence
+      - name: Compare objective bots across skill levels
+        if: runner.os == 'Linux'
+        run: |
+          make .build/bot-eval
+          for skill in 0 1 2; do
+            python3 tools/bot_eval.py .build/bot-eval client/content ".build/bot-comparison/skill-$skill" --skill "$skill"
+          done
+          tar -C .build -czf .build/package/relayfront-bot-comparison-linux-x86_64.tar.gz bot-comparison
+      - name: Include recorded graphical timing evidence
+        if: runner.os == 'macOS'
+        run: cp docs/evidence/desktop-timing-v3.tar.gz .build/package/relayfront-desktop-timing-macos-arm64.tar.gz
       - name: Bind package files to the source revision
         run: |
           printf '%s\n' "$GITHUB_SHA" > ".build/package/source-${{ matrix.platform }}.txt"

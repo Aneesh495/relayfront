@@ -6,6 +6,16 @@ Use the same default shadow settings and cap both clients at 120 FPS. Measure co
 
 This workload's floors are a p95 frame interval at most 33.34 ms and a p95 correction at most 0.75 m. Require at least 200 graphical frame samples and 80 correction samples per trial. This measures one scene and hardware profile. Larger lobbies, longer rounds, and other GPU and compositor profiles need separate runs.
 
+All three Apple M2 trials passed. All receipts and independent replays agreed on 4–3. The longest frame was 37.76 ms, and the largest correction was 1.3343 m. Neither quantity was omitted from the samples.
+
+| Trial | Frame samples | Frame p95 | Correction samples | Correction p95 |
+| --- | ---: | ---: | ---: | ---: |
+| 1 | 1,436 | 11.26 ms | 172 | 0.4974 m |
+| 2 | 1,438 | 10.17 ms | 173 | 0.6374 m |
+| 3 | 1,438 | 12.90 ms | 171 | 0.4950 m |
+
+[Machine-readable summary](evidence/desktop-timing-v3.json) and [raw client samples and recordings](evidence/desktop-timing-v3.tar.gz).
+
 ```sh
 make bootstrap
 for trial in 1 2 3; do

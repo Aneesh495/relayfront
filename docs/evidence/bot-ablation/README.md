@@ -23,3 +23,11 @@ diff docs/evidence/bot-ablation/blinded.csv .build/bot-eval-reproduction/blinded
 ```
 
 [Seed commitment](plan.sha256), [decoded plan](plan.json), [raw masked observations](blinded.csv), and [summary](result.json).
+
+The follow-up reused the same 48 matched seeds for each of the three skill settings, for 288 matches. Preview 3 includes the full results for all three settings.
+
+| Skill | Control points, objective | Control points, chase | Capture returns, objective | Capture returns, chase |
+| --- | ---: | ---: | ---: | ---: |
+| 0 | 466 | 77 | 189 | 4 |
+| 1 | 397 | 89 | 183 | 7 |
+| 2 | 424 | 80 | 228 | 0 |
