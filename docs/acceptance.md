@@ -8,7 +8,7 @@ The preview makes the original local and private-lobby game available while the 
 | G02 | Loopback clients exercise control draw, solo win, capture return, free-for-all, spectator admission and content rejection. Two Godot processes on one Mac displayed a bot-filled 3–3 draw. Two jitter runs displayed 4–3 wins. The two-physical-client demonstration and full per-mode state matrix remain open. |
 | G03 | The independent evaluator derives objective and terminal outcomes from recorded poses. Full collision, hit and projectile reconstruction remains open. |
 | G04 | Bounded local input fixtures exercise range, truncation, oversize and stale handling. The hour-long load recorded 16 clients, 102 completed rounds and 20 late updates. Its largest update sample was 722.57 seconds. The outlier, desktop frame targets and correction measurements remain open. |
-| G05 | Bots use graph routes, line-of-sight, role-dependent movement and three skill levels. The blinded comparison against chase-only bots remains open. |
+| G05 | A masked, paired experiment compared objective and chase-only bots across all six arenas. Objective bots scored more control points and capture returns, and carriers spent more time with an escort ahead. Human matches, other skill settings and independent experimental review remain open. [Method and raw results](evidence/bot-ablation/README.md) |
 | G06 | Replay viewing, map documentation and the desktop and dedicated-server package paths are present. See the release's verification records for any shipped artifacts. |
 
 The flagship production-source and commit targets remain open. The repository includes twelve architecture decisions, twelve editable and rendered diagrams, and four walkthroughs. The loopback harness uses one host.
