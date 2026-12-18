@@ -1,0 +1,16 @@
+digraph Relayfront {
+  graph [rankdir=LR, labelloc=t, label="Recording and independent verdict", bgcolor="#101d29", fontcolor="#ebf3f6", fontname="Helvetica", fontsize=18, pad=0.27];
+  node [shape=box, style="rounded,filled", color="#426070", fillcolor="#253644", fontcolor="#eef7f8", fontname="Helvetica", fontsize=11, margin="0.14,0.12"];
+  edge [color="#92aab7", arrowsize=0.72];
+  n0 [label="Authoritative ticks"];
+  n1 [label="Write bounded partial recording"];
+  n2 [label="Close and rename at result"];
+  n3 [label="Viewer seek and playback"];
+  n4 [label="Independent pose evaluator"];
+  n5 [label="Hold ticks, score and winner"];
+  n0 -> n1;
+  n1 -> n2;
+  n2 -> n3;
+  n2 -> n4;
+  n4 -> n5;
+}

@@ -1,0 +1,21 @@
+digraph Relayfront {
+  graph [rankdir=TB, labelloc=t, label="Control pad scoring", bgcolor="#101d29", fontcolor="#ebf3f6", fontname="Helvetica", fontsize=18, pad=0.27];
+  node [shape=box, style="rounded,filled", color="#426070", fillcolor="#253644", fontcolor="#eef7f8", fontname="Helvetica", fontsize=11, margin="0.14,0.12"];
+  edge [color="#92aab7", arrowsize=0.72];
+  n0 [label="Count alive players"];
+  n1 [label="One team"];
+  n2 [label="Consecutive hold ticks"];
+  n3 [label="Award one point at 30 ticks"];
+  n4 [label="Empty or contested"];
+  n5 [label="Clear owner and hold"];
+  n6 [label="Check owner change"];
+  n7 [label="Reset hold on change"];
+  n0 -> n1;
+  n1 -> n2;
+  n2 -> n3;
+  n0 -> n4;
+  n4 -> n5;
+  n1 -> n6;
+  n6 -> n7;
+  n7 -> n2;
+}

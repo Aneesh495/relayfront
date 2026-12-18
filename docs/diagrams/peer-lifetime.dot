@@ -1,0 +1,27 @@
+digraph Relayfront {
+  graph [rankdir=LR, labelloc=t, label="Peer lifetime and recovery", bgcolor="#101d29", fontcolor="#ebf3f6", fontname="Helvetica", fontsize=18, pad=0.27];
+  node [shape=box, style="rounded,filled", color="#426070", fillcolor="#253644", fontcolor="#eef7f8", fontname="Helvetica", fontsize=11, margin="0.14,0.12"];
+  edge [color="#92aab7", arrowsize=0.72];
+  n0 [label="Join with code"];
+  n1 [label="Endpoint owns slot"];
+  n2 [label="Half second silence"];
+  n3 [label="Neutral input"];
+  n4 [label="Seven seconds silence"];
+  n5 [label="Release slot"];
+  n6 [label="Bot refill"];
+  n7 [label="New command"];
+  n8 [label="Leave"];
+  n9 [label="Fresh admission"];
+  n0 -> n1;
+  n1 -> n2;
+  n2 -> n3;
+  n3 -> n4;
+  n4 -> n5;
+  n5 -> n6;
+  n3 -> n7;
+  n7 -> n1;
+  n1 -> n8;
+  n8 -> n5;
+  n5 -> n9;
+  n9 -> n1;
+}

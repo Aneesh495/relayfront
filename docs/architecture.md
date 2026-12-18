@@ -31,19 +31,6 @@ The desktop advances a bounded queue of unacknowledged horizontal motion, reconc
 
 A completed round publishes a closed recording through an atomic rename in its destination directory. [tools/verify.py](../tools/verify.py) reads the versioned arena and reconstructs control ownership, hold ticks, score and terminal verdict from recorded poses and match rules. It also checks capture returns and derives the free-for-all winner from recorded kill totals. Reproducing all projectile and collision decisions requires additional inputs and evidence.
 
-## Implementation decisions
-
-1. Use C++ for the authority and Godot for presentation. Both local and multiplayer matches go through UDP and the same binary.
-2. Use absolute yaw and latest movement state. Reordering cannot undo a newer accepted command.
-3. Keep arena files textual to support side-by-side review of layout changes.
-4. Bind server startup to loopback by default. Private interface selection is explicit.
-5. Limit admission and per-tick traffic processing. A noisy lobby has a finite parsing budget.
-6. Advance simulation at 30 Hz and send periodic snapshots. Presentation follows a separate rendering clock.
-7. Record events with server ticks and short event history. UI playback deduplicates event serials.
-8. Keep lag rewind at six ticks and sample current geometry where authority may have changed.
-9. Expire silent peers and refill with bots while the match remains active.
-10. Keep bot routes on an authored graph and use line-of-sight for current combat decisions.
-11. Separate package identity from gameplay version. Source SHA and SHA-256 live with the packaged builds.
-12. Preserve completed recording state through close and rename. A partial file indicates an unfinished recording.
+[Architecture decisions](decisions.md), [editable and rendered diagrams](diagrams/README.md), and [source walkthroughs](walkthroughs.md).
 
 [Godot multiplayer documentation](https://docs.godotengine.org/en/stable/tutorials/networking/high_level_multiplayer.html)

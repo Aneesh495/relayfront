@@ -1,0 +1,17 @@
+digraph Relayfront {
+  graph [rankdir=TB, labelloc=t, label="Movement contact and correction", bgcolor="#101d29", fontcolor="#ebf3f6", fontname="Helvetica", fontsize=18, pad=0.27];
+  node [shape=box, style="rounded,filled", color="#426070", fillcolor="#253644", fontcolor="#eef7f8", fontname="Helvetica", fontsize=11, margin="0.14,0.12"];
+  edge [color="#92aab7", arrowsize=0.72];
+  n0 [label="Normalize wish direction"];
+  n1 [label="Ground or air acceleration"];
+  n2 [label="Four axis substeps"];
+  n3 [label="Grounded step or ramp"];
+  n4 [label="Gravity and floor contact"];
+  n5 [label="Round position and velocity"];
+  n0 -> n1;
+  n1 -> n2;
+  n2 -> n3;
+  n3 -> n4;
+  n4 -> n5;
+  n5 -> n1;
+}

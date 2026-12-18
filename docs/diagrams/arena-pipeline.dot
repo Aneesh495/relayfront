@@ -1,0 +1,18 @@
+digraph Relayfront {
+  graph [rankdir=LR, labelloc=t, label="Shared arena content", bgcolor="#101d29", fontcolor="#ebf3f6", fontname="Helvetica", fontsize=18, pad=0.27];
+  node [shape=box, style="rounded,filled", color="#426070", fillcolor="#253644", fontcolor="#eef7f8", fontname="Helvetica", fontsize=11, margin="0.14,0.12"];
+  edge [color="#92aab7", arrowsize=0.72];
+  n0 [label="Versioned arena"];
+  n1 [label="Marker and graph validator"];
+  n2 [label="Match collision and objectives"];
+  n3 [label="Godot meshes and workshop overlay"];
+  n4 [label="Byte fingerprint"];
+  n5 [label="Authority advertises revision"];
+  n6 [label="Godot compares revision"];
+  n0 -> n1;
+  n1 -> n2;
+  n0 -> n3;
+  n0 -> n4;
+  n4 -> n5;
+  n4 -> n6;
+}

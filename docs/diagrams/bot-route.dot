@@ -1,0 +1,16 @@
+digraph Relayfront {
+  graph [rankdir=LR, labelloc=t, label="Bot routing and aim", bgcolor="#101d29", fontcolor="#ebf3f6", fontname="Helvetica", fontsize=18, pad=0.27];
+  node [shape=box, style="rounded,filled", color="#426070", fillcolor="#253644", fontcolor="#eef7f8", fontname="Helvetica", fontsize=11, margin="0.14,0.12"];
+  edge [color="#92aab7", arrowsize=0.72];
+  n0 [label="Select objective or role"];
+  n1 [label="Direct route or graph search"];
+  n2 [label="Project goal onto move axes"];
+  n3 [label="Submit simulated input"];
+  n4 [label="Range and line of sight"];
+  n5 [label="Target aim"];
+  n0 -> n1;
+  n1 -> n2;
+  n2 -> n3;
+  n4 -> n5;
+  n5 -> n3;
+}

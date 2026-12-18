@@ -16,4 +16,13 @@ python3 tools/verify.py .build/hour-evidence --source . --server .build/relayfro
 
 The load tool measures server update duration, snapshot gaps and accepted inputs. The desktop does not export per-frame correction telemetry in this preview.
 
+Run the bot-filled desktop pair on one host with the following command. Its output includes both visible receipts, the server counters and an independently checked recording. Keep the output from every trial when comparing profiles.
+
+```sh
+python3 tools/paired.py --godot /path/to/godot --server .build/relayfront-server \
+  --profile jitter --out .build/paired-evidence
+```
+
 Use the **Preview artifacts** workflow to build from a verified commit or tag. Each builder unpacks the desktop and server artifacts outside the checkout and runs their real entry points.
+
+Use **Publish verified preview** with a prepared draft tag and the completed build run ID. It checks the tag against the run, verifies each builder's manifest and compares the staged GitHub asset digests before publishing.

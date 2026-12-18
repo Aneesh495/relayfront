@@ -1,0 +1,18 @@
+digraph Relayfront {
+  graph [rankdir=TB, labelloc=t, label="UDP command admission", bgcolor="#101d29", fontcolor="#ebf3f6", fontname="Helvetica", fontsize=18, pad=0.27];
+  node [shape=box, style="rounded,filled", color="#426070", fillcolor="#253644", fontcolor="#eef7f8", fontname="Helvetica", fontsize=11, margin="0.14,0.12"];
+  edge [color="#92aab7", arrowsize=0.72];
+  n0 [label="Datagram"];
+  n1 [label="Length and endpoint"];
+  n2 [label="Input profile"];
+  n3 [label="Seen tick and sequence"];
+  n4 [label="Accepted input"];
+  n5 [label="Rejected input"];
+  n0 -> n1;
+  n1 -> n2;
+  n2 -> n3;
+  n3 -> n4;
+  n1 -> n5;
+  n2 -> n5;
+  n3 -> n5;
+}
