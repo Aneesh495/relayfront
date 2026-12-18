@@ -129,7 +129,7 @@ private:
 
 struct Peer {
     sockaddr_in endpoint{};
-    int slot{-1}, sequence{}, lastTick{};
+    int slot{-1}, sequence{}, lastTick{}, lastInputTick{};
     std::string nonce;
 };
 
@@ -251,7 +251,7 @@ private:
             if (silence>hz*7) {
                 ++counters.expired;
                 erase(peer);
-            } else if (silence>hz/2 && peer->slot>=0) {
+            } else if (peer->slot>=0 && match.tick-peer->lastInputTick>hz/2) {
                 match.players[peer->slot].input.across=0;
                 match.players[peer->slot].input.ahead=0;
                 match.players[peer->slot].input.buttons=0;
@@ -322,7 +322,7 @@ private:
             match.add(slot,false);
             ++counters.joins;
         } else ++counters.spectators;
-        peers.push_back({request.endpoint,slot,0,match.tick,nonce});
+        peers.push_back({request.endpoint,slot,0,match.tick,match.tick,nonce});
         refill();
         wire.send(match.snapshot(slot,0),request.endpoint);
     }
@@ -356,6 +356,7 @@ private:
         } else {
             peer->sequence=input.sequence;
             peer->lastTick=match.tick;
+            peer->lastInputTick=match.tick;
             match.players[peer->slot].input=input;
             ++counters.accepted;
         }
