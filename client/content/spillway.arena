@@ -1,0 +1,51 @@
+relayfront 1
+name Spillway
+palette ocean
+bounds 24 20
+pad 0 0 0 3.6
+home 0 -20 0 0
+home 1 20 0 0
+spawn 0 -20 0 -2 90
+spawn 0 -20 0 2 90
+spawn 0 -18 0 0 90
+spawn 1 20 0 2 -90
+spawn 1 20 0 -2 -90
+spawn 1 18 0 0 -90
+box -12 0 2 -4 1.6 4 stone
+box 4 0 -4 12 1.6 -2 stone
+box -10 0 -15 -5 5 -10 steel
+box 5 0 10 10 5 15 steel
+box -4 0 7 1 .36 10 stripe
+ramp -9 0 7 -4 .36 10 stripe +x
+box -1 0 -10 4 .36 -7 stripe
+ramp 4 0 -10 9 .36 -7 stripe -x
+box -19 0 9 -16 3 12 stone
+box 16 0 -12 19 3 -9 stone
+pickup 1 -17 0 0
+pickup 2 17 0 0
+pickup 3 4 0 -18
+pickup 4 -4 0 18
+pickup 5 0 0 0
+nav -20 0 0
+nav -18 0 0
+nav -7 0 0
+nav 0 0 0
+nav 7 0 0
+nav 18 0 0
+nav 20 0 0
+nav -20 0 -18
+nav 20 0 -18
+nav -20 0 18
+nav 20 0 18
+link 0 1
+link 1 2
+link 2 3
+link 3 4
+link 4 5
+link 5 6
+link 0 7
+link 7 8
+link 8 6
+link 0 9
+link 9 10
+link 10 6

@@ -1,0 +1,51 @@
+relayfront 1
+name Siltworks
+palette rust
+bounds 20 20
+pad 0 0 0 3
+home 0 -16 0 0
+home 1 16 0 0
+spawn 0 -16 0 -2 90
+spawn 0 -16 0 2 90
+spawn 0 -14 0 0 90
+spawn 1 16 0 2 -90
+spawn 1 16 0 -2 -90
+spawn 1 14 0 0 -90
+box -9 0 -4 -5 3 -2 stone
+box 5 0 2 9 3 4 stone
+box -8 0 4 -4 1.4 6 stripe
+box 4 0 -6 8 1.4 -4 stripe
+box -13 0 -12 -9 4 -5 steel
+box 9 0 5 13 4 12 steel
+box -3 0 -14 3 5.4 -12 stone
+box -3 0 12 3 5.4 14 stone
+box -8 0 9 -5 .4 12 stripe
+box 5 0 -12 8 .4 -9 stripe
+pickup 1 -13 0 0
+pickup 2 13 0 0
+pickup 3 4 0 -18
+pickup 4 -4 0 18
+pickup 5 0 0 0
+nav -16 0 0
+nav -14 0 0
+nav -7 0 0
+nav 0 0 0
+nav 7 0 0
+nav 14 0 0
+nav 16 0 0
+nav -16 0 -18
+nav 16 0 -18
+nav -16 0 18
+nav 16 0 18
+link 0 1
+link 1 2
+link 2 3
+link 3 4
+link 4 5
+link 5 6
+link 0 7
+link 7 8
+link 8 6
+link 0 9
+link 9 10
+link 10 6

@@ -1,0 +1,102 @@
+[
+ [
+  "Carrier check",
+  "switchyard",
+  "drill",
+  0,
+  6,
+  60,
+  0,
+  "Bring the main relay online by holding the marked pad."
+ ],
+ [
+  "Borrowed signal",
+  "switchyard",
+  "control",
+  3,
+  14,
+  75,
+  0,
+  "Head out with a bot partner and keep the relay clear."
+ ],
+ [
+  "Flood line",
+  "spillway",
+  "capture",
+  2,
+  2,
+  90,
+  0,
+  "Carry the central cell back to your team's base twice."
+ ],
+ [
+  "Ash shift",
+  "siltworks",
+  "free",
+  3,
+  5,
+  90,
+  0,
+  "Win a free-for-all around the quarry machinery."
+ ],
+ [
+  "Canopy watch",
+  "glasshouse",
+  "control",
+  5,
+  18,
+  90,
+  1,
+  "Use the short cover lanes to hold through counterattacks."
+ ],
+ [
+  "Lockdown",
+  "coldvault",
+  "capture",
+  5,
+  2,
+  105,
+  1,
+  "Run the cell through the cold storage lanes with your escort."
+ ],
+ [
+  "Black start",
+  "nightgrid",
+  "free",
+  5,
+  6,
+  105,
+  1,
+  "Pick up specialist gear and win under low light."
+ ],
+ [
+  "Second current",
+  "spillway",
+  "control",
+  7,
+  24,
+  105,
+  2,
+  "Keep the platform clear against an experienced recovery team."
+ ],
+ [
+  "Return path",
+  "siltworks",
+  "capture",
+  7,
+  3,
+  120,
+  2,
+  "Make three returns through contested lanes."
+ ],
+ [
+  "Open channel",
+  "nightgrid",
+  "control",
+  9,
+  30,
+  120,
+  2,
+  "Win the final relay match with a full support squad."
+ ]
+]
