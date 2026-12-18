@@ -13,7 +13,7 @@ $(NATIVE): $(SERVER) $(wildcard server/*.hpp)
 	$(CXX) $(CXXFLAGS) $(SERVER) -o $@
 
 demo: bootstrap
-	RELAYFRONT_SERVER="$(CURDIR)/$(NATIVE)" $(GODOT) --path client
+	RELAYFRONT_SERVER="$(CURDIR)/$(NATIVE)" "$(GODOT)" --path client
 
 test: bootstrap
 	$(NATIVE) --content $(CONTENT) --validate

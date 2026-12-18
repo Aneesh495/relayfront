@@ -26,8 +26,13 @@ cp -R client/content "$tmp/server/"
 cp README.md LICENSE THIRD_PARTY.md "$tmp/server/"
 printf '%s\n' "$revision" > "$tmp/server/SOURCE_SHA"
 cp -R "$tmp/server/"* "$tmp/desktop/"
-cp "$engine" "$tmp/desktop/godot"
-chmod +x "$tmp/desktop/godot"
+if [[ "$platform" == macos-arm64 ]]; then
+    app=$(cd "$(dirname "$engine")/../.." && pwd)
+    ditto "$app" "$tmp/desktop/Godot.app"
+else
+    cp "$engine" "$tmp/desktop/godot"
+    chmod +x "$tmp/desktop/godot"
+fi
 cp "$RELAYFRONT_GODOT_LICENSE" "$tmp/desktop/GODOT_LICENSE.txt"
 cp "$RELAYFRONT_GODOT_COPYRIGHT" "$tmp/desktop/GODOT_COPYRIGHT.txt"
 cat > "$tmp/desktop/play" <<'LAUNCHER'
@@ -36,7 +41,11 @@ set -euo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 export RELAYFRONT_SERVER="$here/relayfront-server"
 export RELAYFRONT_CONTENT="$here/content"
-exec "$here/godot" --main-pack "$here/relayfront.pck" "$@"
+engine="$here/godot"
+if [[ -d "$here/Godot.app" ]]; then
+    engine="$here/Godot.app/Contents/MacOS/Godot"
+fi
+exec "$engine" --main-pack "$here/relayfront.pck" "$@"
 LAUNCHER
 chmod +x "$tmp/desktop/play"
 tar -C "$tmp/desktop" -czf "$stage/relayfront-desktop-$platform.tar.gz" .
