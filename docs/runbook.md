@@ -1,0 +1,19 @@
+# Operations and verification
+
+Start the authority with `--port 0` to request a free port. The `READY` line gives the chosen port, map and arena revision. Bind an address reachable from the client only inside your private network. Use Ctrl+C or send TERM for a clean shutdown. The `SUMMARY` line includes accepted, stale and malformed command counts, version errors and the maximum observed update duration.
+
+A stale `.partial` recording can be retained for diagnosis. Choose a fresh recording destination before restarting. Reconnect with the same lobby code using the menu. The server may assign a new slot after a disconnect.
+
+Run the bounded loopback campaign with `make acceptance OUT=.build/arena-evidence`. The verifier checks source and artifact hashes when given `--source` and `--server`. Four controls alter the score, objective owner, objective progress and winner, then rewrite the checksum. Each must reach semantic rejection.
+
+A longer stress run uses repeating rounds and sends inputs through sixteen UDP clients. The command runs in real time.
+
+```sh
+python3 tools/acceptance.py --server .build/relayfront-server --content client/content \
+  --out .build/hour-evidence --campaign --soak-seconds 3600
+python3 tools/verify.py .build/hour-evidence --source . --server .build/relayfront-server --negative-controls
+```
+
+The load tool measures server update duration, snapshot gaps and accepted inputs. The desktop does not export per-frame correction telemetry in this preview.
+
+Use the **Preview artifacts** workflow to build from a verified commit or tag. Each builder unpacks the desktop and server artifacts outside the checkout and runs their real entry points.
