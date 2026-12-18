@@ -4,6 +4,7 @@ import argparse
 from contextlib import ExitStack
 import heapq
 import json
+import math
 from pathlib import Path
 import random
 import re
@@ -76,6 +77,16 @@ def stop_process(process):
         process.wait(timeout=4)
 
 
+def distribution(values):
+    ordered = sorted(values)
+    if not ordered:
+        raise RuntimeError("no frame or correction samples")
+    return {"samples": len(ordered), **{
+        f"p{percentile}": round(ordered[math.ceil(len(ordered) * percentile / 100) - 1], 4)
+        for percentile in (50, 95, 99)
+    }, "max": round(ordered[-1], 4)}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--godot", type=Path, required=True)
@@ -83,6 +94,7 @@ def main():
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--profile", choices=["direct", "jitter"], default="jitter")
     parser.add_argument("--seconds", type=int, choices=range(5, 21), default=12, metavar="5..20")
+    parser.add_argument("--render-first", action="store_true", help="Open one real graphics window")
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[1]
     content = root / "client/content"
@@ -120,8 +132,9 @@ def main():
             players = []
             for index, channel in enumerate(channels, 1):
                 log = cleanup.enter_context((evidence / f"client-{index}.log").open("w"))
+                display = [] if args.render_first and index == 1 else ["--headless"]
                 client = subprocess.Popen([
-                    str(args.godot.resolve()), "--headless", "--path", str(root / "client"),
+                    str(args.godot.resolve()), *display, "--max-fps", "120", "--path", str(root / "client"),
                     "--script", str(root / "tools/desktop_probe.gd"), "--", "--probe=net",
                     f"--endpoint=127.0.0.1:{channel.port}", f"--receipt={evidence / f'receipt-{index}.json'}",
                 ], stdout=log, stderr=subprocess.STDOUT)
@@ -150,6 +163,13 @@ def main():
         report = {"profile": args.profile, "seconds": args.seconds, "host_count": 1, "bot_fill": 2, "transport": [
             {"datagrams": channel.observed, "dropped": channel.dropped} for channel in channels],
             "server_sha256": sha(args.server), "recording_sha256": sha(recording), "independent": outcome}
+        report["desktop_samples"] = [{
+            "display": receipt["display"], "rendering_method": receipt["rendering_method"],
+            "window": receipt["window"], "processor": receipt["processor"],
+            "frame_ms": distribution(receipt["frame_ms"]),
+            "correction_m": distribution(receipt["correction_m"]),
+            "hard_corrections": receipt["hard_corrections"],
+        } for receipt in receipts]
         (evidence / "authority.log").write_text(ready + "\n" + summary)
         (evidence / "metrics.json").write_text(json.dumps(report, indent=2) + "\n")
         print(json.dumps(report, indent=2))
