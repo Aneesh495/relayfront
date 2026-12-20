@@ -59,6 +59,10 @@ Options options(int argc,char** argv) {
             opts.rotate=true;
             continue;
         }
+        const bool takesValue=key=="--content" || key=="--record" || key=="--map" || key=="--bind" ||
+            key=="--code" || key=="--port" || key=="--bots" || key=="--seconds" || key=="--target" ||
+            key=="--skill" || key=="--seed" || key=="--exit-ticks" || key=="--mode";
+        if (!takesValue) throw std::runtime_error("unknown option");
         if (i+1==argc) throw std::runtime_error("option value missing");
         const std::string_view value=argv[++i];
         if (key=="--content") opts.content=value;
