@@ -33,6 +33,7 @@ bot-eval: $(BOT_TEST)
 	python3 tools/bot_eval.py $(BOT_TEST) $(CONTENT) $(BOT_OUT)
 
 test: bootstrap gear-test
+	python3 tests/test_replay_map.py
 	bash tests/cli_options.sh $(NATIVE)
 	$(NATIVE) --content $(CONTENT) --validate
 	$(NATIVE) --content $(CONTENT) --self-test

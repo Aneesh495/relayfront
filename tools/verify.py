@@ -68,6 +68,8 @@ def replay(path, map_path):
     placement = {}
     for line in map_path.read_text().splitlines():
         fields = line.split()
+        if not fields or fields[0].startswith("#"):
+            continue
         if fields[0] in ("bounds", "pad"):
             placement[fields[0]] = tuple(map(float, fields[1:]))
         elif fields[0] == "home":
